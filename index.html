@@ -23,7 +23,13 @@
     --radius: 14px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
+  .marker-static {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff;
+    font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.2); flex-shrink: 0;
+  }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -309,11 +315,13 @@
               <span class="shot-h">无法保存截图</span>
             </div>
             <div class="shot-p">没有写入「桌面」的权限</div>
-            <div class="shot-btn">重新选择位置</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="shot-btn">重新选择位置</div>
+              <span class="marker-static">4</span>
+            </div>
             <span class="marker" style="top:-11px;left:-11px;">1</span>
             <span class="marker" style="top:31px;left:218px;">2</span>
             <span class="marker" style="top:83px;left:38px;">3</span>
-            <span class="marker" style="top:145px;left:236px;">4</span>
           </div>
           <div class="legend">
             <div class="legend-item"><span class="num">1</span><div><b>Container / Surface（容器 / 承载面）</b><br>带圆角、白底、柔和投影（elevation / shadow），让它看起来像「浮」在页面上方的一层。</div></div>
