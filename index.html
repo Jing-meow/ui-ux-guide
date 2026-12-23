@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX 元素与概念图解手册（可交互版）</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #18181b;
+    --sub: #52525b;
+    --muted: #8a8f99;
+    --line: #e6e8ec;
+    --brand: #4f46e5;
+    --brand-soft: #eef2ff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout { display: flex; max-width: 1280px; margin: 0 auto; }
+  /* Sidebar nav */
+  nav.toc {
+    width: 232px; flex-shrink: 0;
+    position: sticky; top: 0; height: 100vh;
+    padding: 28px 18px; overflow-y: auto;
+    border-right: 1px solid var(--line);
+    background: #fbfbfc;
+  }
+  nav.toc .logo { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  nav.toc .logo-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  nav.toc a {
+    display: block; padding: 7px 10px; border-radius: 8px;
+    color: var(--sub); text-decoration: none; font-size: 13.5px; margin-bottom: 2px;
+  }
+  nav.toc a:hover { background: var(--brand-soft); color: var(--brand); }
+  main { flex: 1; min-width: 0; padding: 36px 40px 120px; }
+  .hero { margin-bottom: 32px; }
+  .hero h1 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.5px; }
+  .hero p { color: var(--sub); margin: 0 0 14px; max-width: 780px; }
+  .tip-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--brand-soft); color: var(--brand);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  }
+  section { margin-bottom: 44px; scroll-margin-top: 20px; }
+  h2.sec-title { font-size: 21px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+  .sec-desc { color: var(--sub); font-size: 14px; margin: 0 0 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) {
+    nav.toc { display: none; }
+    main { padding: 24px 18px 80px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px;
+    display: flex; flex-direction: column;
+  }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .card h3 { margin: 0; font-size: 16px; }
+  .en { font-size: 12.5px; color: var(--muted); font-weight: 400; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .def { font-size: 13.5px; color: var(--sub); margin: 0 0 12px; }
+  .stage {
+    background: #fafbfc; border: 1px dashed #dfe3ea; border-radius: 10px;
+    padding: 22px 16px; min-height: 84px;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 12px; position: relative;
+  }
+  .stage-col { flex-direction: column; align-items: stretch; }
+  .rule {
+    font-size: 12.5px; background: var(--amber-soft); color: #92400e;
+    border-radius: 8px; padding: 8px 11px; margin-top: auto;
+  }
+  .rule b { color: #78350f; }
+  .vs-banner {
+    background: linear-gradient(90deg, #eef2ff, #fdf4ff);
+    border: 1px solid #e0e7ff; border-radius: 12px;
+    padding: 13px 16px; font-size: 13.5px; color: #312e81; margin-bottom: 16px;
+  }
+  /* Buttons */
+  .btn {
+    appearance: none; border: 1px solid transparent; cursor: pointer;
+    font-family: inherit; font-size: 13.5px; font-weight: 500;
+    padding: 7px 15px; border-radius: 8px; transition: all .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: #f4f4f5; color: var(--ink); text-decoration: none;
+  }
+  .btn:hover { filter: brightness(0.96); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: #4338ca; filter: none; }
+  .btn-outline { background: #fff; border-color: #d4d4d8; }
+  .btn-text { background: transparent; color: var(--brand); padding: 7px 8px; }
+  .btn-danger { background: var(--red-soft); color: var(--red); }
+  .btn-danger-solid { background: var(--red); color: #fff; }
+  .btn-icon { padding: 7px 9px; background: #fff; border-color: #e4e4e7; }
+  .btn-fab { border-radius: 999px; background: var(--brand); color: #fff; padding: 12px 20px; box-shadow: 0 6px 16px rgba(79,70,229,.28); }
+  .btn-sm { padding: 5px 11px; font-size: 12.5px; }
+  a.link { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 13.5px; }
+  /* Tabs */
+  .tabs { display: flex; border-bottom: 1px solid var(--line); gap: 20px; width: 100%; }
+  .tab {
+    padding: 8px 2px 10px; font-size: 13.5px; color: var(--sub); cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; border-top: 0; border-left: 0; border-right: 0; font-family: inherit;
+  }
+  .tab.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+  .tab-panel { padding: 12px 2px 0; font-size: 13px; color: var(--sub); width: 100%; }
+  /* Segmented */
+  .seg { display: inline-flex; background: #eceef2; padding: 3px; border-radius: 9px; gap: 2px; }
+  .seg button {
+    border: 0; background: transparent; font-family: inherit; font-size: 12.5px;
+    padding: 5px 12px; border-radius: 7px; cursor: pointer; color: var(--sub);
+  }
+  .seg button.active { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  /* Switch, Checkbox, Radio */
+  .switch { width: 38px; height: 22px; border-radius: 999px; background: #d4d4d8; position: relative; cursor: pointer; transition: background .2s; border: none; padding: 0; }
+  .switch::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .switch.on { background: var(--green); }
+  .switch.on::after { transform: translateX(16px); }
+  .opt { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; user-select: none; }
+  /* Inputs */
+  .input, .select {
+    font-family: inherit; font-size: 13px; padding: 7px 11px;
+    border: 1px solid #d4d4d8; border-radius: 8px; background: #fff; color: var(--ink); outline: none;
+  }
+  .input:focus, .select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+  /* Tooltip & Popover */
+  .tt-wrap { position: relative; display: inline-flex; }
+  .tt-box {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    background: #27272a; color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 6px;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 20;
+  }
+  .tt-box::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top-color: #27272a; }
+  .tt-wrap:hover .tt-box { opacity: 1; }
+  .popover {
+    position: absolute; top: calc(100% + 8px); right: 0; width: 230px;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.12); padding: 12px; z-index: 30; display: none; text-align: left;
+  }
+  .popover.open { display: block; }
+  /* Badges & Tags */
+  .badge-dot { position: relative; display: inline-flex; }
+  .badge-num {
+    position: absolute; top: -7px; right: -10px; background: #ef4444; color: #fff;
+    font-size: 10.5px; font-weight: 600; border-radius: 999px; padding: 0 5px; line-height: 16px; border: 2px solid #fff;
+  }
+  .badge-reddot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; border: 1.5px solid #fff; }
+  .tag { display: inline-flex; align-items: center; font-size: 12px; padding: 2px 8px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.gray { background: #f4f4f5; color: var(--sub); }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid #d4d4d8; background: #fff; cursor: pointer; }
+  .chip.selected { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  /* Breadcrumb & pagination */
+  .crumb { font-size: 13px; color: var(--muted); display: flex; gap: 7px; align-items: center; }
+  .crumb a { color: var(--sub); text-decoration: none; }
+  .crumb .cur { color: var(--ink); font-weight: 500; }
+  .pager { display: flex; gap: 5px; }
+  .pager span { min-width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; border: 1px solid var(--line); background: #fff; cursor: pointer; padding: 0 6px; }
+  .pager span.cur { background: var(--brand); color: #fff; border-color: var(--brand); }
+  /* Accordion */
+  .acc { width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .acc-item + .acc-item { border-top: 1px solid var(--line); }
+  .acc-head { width: 100%; text-align: left; padding: 11px 14px; background: #fff; border: 0; font-family: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; }
+  .acc-body { display: none; padding: 0 14px 12px; font-size: 13px; color: var(--sub); }
+  .acc-item.open .acc-body { display: block; }
+  /* Alert / Banner */
+  .alert { display: flex; gap: 10px; padding: 11px 14px; border-radius: 10px; font-size: 13px; width: 100%; align-items: flex-start; }
+  .alert.warn { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; }
+  .alert.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  /* Loading */
+  .spinner { width: 22px; height: 22px; border: 2.5px solid #e0e7ff; border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .progress { width: 180px; height: 7px; background: #e4e4e7; border-radius: 999px; overflow: hidden; }
+  .progress > div { height: 100%; width: 64%; background: var(--brand); border-radius: 999px; }
+  .skel { width: 200px; }
+  .skel div { height: 11px; border-radius: 4px; background: linear-gradient(90deg,#eceef2 25%,#f7f8fa 50%,#eceef2 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; margin-bottom: 8px; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  /* Toast / Snackbar / Modal / Drawer */
+  #toast-root { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; pointer-events: none; }
+  .toast {
+    pointer-events: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.13); padding: 13px 16px; width: 290px;
+    display: flex; gap: 10px; align-items: flex-start;
+    animation: slideIn .25s ease-out;
+  }
+  .toast.out { opacity: 0; transform: translateY(8px); transition: all .2s; }
+  .toast .t-title { font-weight: 600; font-size: 13.5px; }
+  .toast .t-desc { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .snackbar {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+    background: #27272a; color: #fafafa; border-radius: 10px; padding: 11px 18px;
+    font-size: 13.5px; display: flex; align-items: center; gap: 20px; z-index: 1001;
+    box-shadow: 0 10px 28px rgba(0,0,0,.2); animation: slideIn .22s ease-out;
+  }
+  .snackbar button { background: none; border: 0; color: #a5b4fc; font-weight: 600; cursor: pointer; font-size: 13px; font-family: inherit; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(24,24,27,.42); backdrop-filter: blur(2px);
+    z-index: 990; display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px; width: 410px; max-width: 100%; padding: 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.24); animation: popIn .18s ease-out;
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(24,24,27,.35); z-index: 990; display: none; }
+  .drawer-overlay.open { display: block; }
+  .drawer-box {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 360px; max-width: 90vw; background: #fff;
+    z-index: 991; box-shadow: -12px 0 40px rgba(0,0,0,.15); transform: translateX(100%); transition: transform .25s ease;
+    padding: 24px; overflow-y: auto;
+  }
+  .drawer-box.open { transform: none; }
+  /* Anatomy diagram */
+  .anatomy-wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 980px) { .anatomy-wrap { grid-template-columns: 1fr; } }
+  .shot-mock {
+    background: #ffffff; border-radius: 18px; padding: 26px 28px;
+    box-shadow: 0 16px 44px rgba(0,0,0,.09), 0 2px 8px rgba(0,0,0,.04);
+    position: relative; border: 1px solid #f0f0f2;
+  }
+  .shot-title-row { display: flex; align-items: center; gap: 14px; }
+  .warn-circle {
+    width: 28px; height: 28px; border-radius: 50%; background: #f59e0b; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex-shrink: 0;
+  }
+  .shot-h { font-size: 23px; font-weight: 700; letter-spacing: .5px; }
+  .shot-p { color: #8e8e93; font-size: 20px; margin: 16px 0 22px 42px; letter-spacing: .5px; }
+  .shot-btn { margin-left: 42px; background: #f5f5f7; border-radius: 13px; padding: 10px 20px; display: inline-block; font-size: 19px; font-weight: 600; }
+  .marker {
+    position: absolute; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.2);
+  }
+  .legend { display: flex; flex-direction: column; gap: 12px; }
+  .legend-item { display: flex; gap: 10px; font-size: 13.5px; align-items: flex-start; }
+  .num {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  /* Table & laws */
+  table.ref { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border-radius: 12px; overflow: hidden; }
+  table.ref th, table.ref td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.ref th { background: #f8f9fb; font-weight: 600; color: var(--sub); font-size: 12.5px; }
+  table.ref tr:last-child td { border-bottom: 0; }
+  .site-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  @media (max-width: 980px) { .site-grid { grid-template-columns: 1fr; } }
+  .site-card { text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+  .site-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.06); border-color: #c7d2fe; }
+  .site-card .go { color: var(--brand); font-size: 12.5px; font-weight: 600; margin-top: 6px; display: block; }
+  .law-illus { display: flex; align-items: flex-end; gap: 8px; height: 56px; margin-bottom: 8px; }
+  .law-bar { background: var(--brand-soft); border: 1.5px solid var(--brand); border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <nav class="toc">
+    <div class="logo">UI/UX 图解手册</div>
+    <div class="logo-sub">Interactive Field Guide</div>
+    <a href="#anatomy">0. 拆解你的那张截图</a>
+    <a href="#buttons">1. 按钮、链接与按钮组</a>
+    <a href="#tabs">2. Tab、分段控件与导航</a>
+    <a href="#inputs">3. 开关、复选、单选、输入</a>
+    <a href="#feedback">4. 反馈全家桶（重点！）</a>
+    <a href="#overlay">5. 弹窗、抽屉、气泡、提示</a>
+    <a href="#display">6. 标签、徽标、面包屑、折叠</a>
+    <a href="#loading">7. 加载与进度</a>
+    <a href="#laws">8. 背后的 UX 设计定律</a>
+    <a href="#cheatsheet">9. 一句话速查总表</a>
+    <a href="#resources">10. 权威学习网站推荐</a>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <h1>UI/UX 元素与概念图解手册</h1>
+      <p>学 UI 名词最有效的方法不是背定义，而是<strong>亲手点一点、看它们的行为差异</strong>。下面每个灰色虚线框里的组件都是真的，可以直接点击、悬停、切换。</p>
+      <span class="tip-pill">💡 提示：所有组件均可交互，建议每个都点一下试试</span>
+    </div>
+
+    <!-- 0. Anatomy -->
+    <section id="anatomy">
+      <h2 class="sec-title">0. 先拆解你那张「无法保存截图」截图</h2>
+      <p class="sec-desc">这个浮层整体通常叫 <b>Notification / Toast（通知提示）</b> 或内嵌时的 <b>Alert（告警条）</b>，里面由 4 个部分组成：</p>
+      <div class="card">
+        <div class="anatomy-wrap">
+          <div class="shot-mock">
+            <div class="shot-title-row">
+              <span class="warn-circle">!</span>
+              <span class="shot-h">无法保存截图</span>
+            </div>
+            <div class="shot-p">没有写入「桌面」的权限</div>
+            <div class="shot-btn">重新选择位置</div>
+            <span class="marker" style="top:-11px;left:-11px;">1</span>
+            <span class="marker" style="top:31px;left:218px;">2</span>
+            <span class="marker" style="top:83px;left:38px;">3</span>
+            <span class="marker" style="top:145px;left:236px;">4</span>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="num">1</span><div><b>Container / Surface（容器 / 承载面）</b><br>带圆角、白底、柔和投影（elevation / shadow），让它看起来像「浮」在页面上方的一层。</div></div>
+            <div class="legend-item"><span class="num">2</span><div><b>Status Icon（状态图标）+ Title（标题）</b><br>黄色感叹号是 warning（警告）语义；红色通常是 error（错误），绿色是 success（成功），蓝色是 info（信息）。</div></div>
+            <div class="legend-item"><span class="num">3</span><div><b>Description / Body（描述正文）</b><br>解释发生了什么、为什么发生（没有写入「桌面」的权限），字号更小、颜色更浅，拉开视觉层级（visual hierarchy）。</div></div>
+            <div class="legend-item"><span class="num">4</span><div><b>Action Button（操作按钮）</b><br>给出「下一步怎么办」的出口。UX 里这叫 <b>Error Recovery（错误恢复）</b>：不只告诉用户失败了，还帮他解决。</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Buttons -->
+    <section id="buttons">
+      <h2 class="sec-title">1. 按钮、链接与按钮组</h2>
+      <p class="sec-desc">按钮的核心作用是「执行动作」（保存、提交、删除），而不是带你去另一个网址。</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>按钮层级 <span class="en">Button Hierarchy</span></h3></div>
+          <p class="def">一个区域里通常只放 <b>1 个主按钮</b>，其余用次按钮或文字按钮陪衬，引导用户视线。</p>
+          <div class="stage">
+            <button class="btn btn-primary" onclick="showToast('已点击主按钮','Primary：页面最想让用户做的动作')">主按钮 Primary</button>
+            <button class="btn" onclick="showToast('已点击次按钮','Secondary：次要、备选的动作')">次按钮 Secondary</button>
+            <button class="btn btn-text" onclick="showToast('已点击文字按钮','Tertiary / Text Button：最弱化的动作')">文字按钮 Text</button>
+          </div>
+          <div class="rule"><b>记忆口诀：</b>实心主色 = 主推；灰底/描边 = 备选；纯文字 = 轻量或低频。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>特殊按钮形态 <span class="en">Variants</span></h3></div>
+          <p class="def">不同形态对应不同的视觉重量和使用场景。</p>
+          <div class="stage">
+            <button class="btn btn-danger" onclick="showToast('危险操作提醒','Danger Button：删除、清空等不可逆操作，用红色警示')">删除（危险）</button>
+            <button class="btn btn-icon" title="图标按钮">🔍</button>
+            <button class="btn btn-fab" onclick="showToast('FAB 悬浮按钮','Floating Action Button：Material Design 里代表页面最核心的新建动作')">＋ 新建</button>
+          </div>
+          <div class="rule"><b>图标按钮（Icon Button）</b>只有图标没有文字，省空间，但最好配 Tooltip 说明含义（鼠标悬停 🔍 试试）。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Button vs Link <span class="en">按钮 vs 链接</span></h3></div>
+          <p class="def">新手最常混的一组：<b>跳转到别处用 Link，改变数据/触发行为用 Button</b>。</p>
+          <div class="stage">
+            <a class="link" href="#resources">查看学习网站（Link，带跳转语义）</a>
+            <button class="btn btn-outline btn-sm" onclick="this.textContent='已收藏 ✓'">收藏本页（Button，改状态）</button>
+          </div>
+          <div class="rule"><b>为什么重要：</b>Link 可以被右键「在新标签页打开」，Button 不行。Web 开发里混用会破坏浏览器原生习惯。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Button Group <span class="en">按钮组</span></h3></div>
+          <p class="def">几个相关动作并排成组，共享边框，常用于工具栏（对齐方式、编辑器加粗斜体等）。</p>
+          <div class="stage">
+            <div style="display:inline-flex;">
+              <button class="btn btn-outline btn-sm" style="border-radius:8px 0 0 8px;" onclick="showToast('左对齐')">左对齐</button>
+              <button class="btn btn-outline btn-sm" style="border-radius:0;border-left:0;border-right:0;" onclick="showToast('居中')">居中</button>
+              <button class="btn btn-outline btn-sm" style="border-radius:0 8px 8px 0;" onclick="showToast('右对齐')">右对齐</button>
+            </div>
+          </div>
+          <div class="rule"><b>和 Tab 的区别：</b>按钮组里的每个按钮依然是「执行一个动作」，而不是切换一整个面板的内容。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tabs & Navigation -->
+    <section id="tabs">
+      <h2 class="sec-title">2. Tab、分段控件与导航（最容易混淆的一组）</h2>
+      <p class="sec-desc">它们都「一排可以点的东西」，但语义完全不同。下面三个都可以真实切换。</p>
+      <div class="vs-banner">
+        <b>一句话分清：</b><b>Tab</b> 切换同级的「内容面板」（像文件夹的标签页）；<b>Segmented Control</b> 切换「筛选条件 / 视图模式」（内容还是那一批数据，只是换个看法）；<b>导航菜单 Nav</b> 带你去网站的「不同页面」。
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><h3>Tab <span class="en">标签页</span></h3></div>
+          <p class="def">切换不同类别的内容视图，当前选中的 Tab 有持续高亮态（下划线/底色）。</p>
+          <div class="stage stage-col">
+            <div class="tabs" id="demo-tabs">
+              <button class="tab active" data-tab="0">详情</button>
+              <button class="tab" data-tab="1">评论</button>
+              <button class="tab" data-tab="2">设置</button>
+            </div>
+            <div class="tab-panel" id="demo-tab-panel">这里是「详情」面板的内容。</div>
+          </div>
+          <div class="rule"><b>特征：</b>选中状态会一直留在那里，告诉你「你现在在哪」。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Segmented Control <span class="en">分段选择器</span></h3></div>
+          <p class="def">苹果 iOS / macOS 经典控件，用来切换模式或过滤列表。</p>
+          <div class="stage stage-col" style="align-items:center;">
+            <div class="seg" id="demo-seg">
+              <button class="active" data-mode="列表">列表</button>
+              <button data-mode="网格">网格</button>
+              <button data-mode="看板">看板</button>
+            </div>
+            <div style="font-size:12.5px;color:var(--sub);margin-top:4px;" id="seg-label">当前以「列表」模式查看同一批文件</div>
+          </div>
+          <div class="rule"><b>和 Tab 区别：</b>Tab 是「换一叠内容」；分段控件是「同一批内容换个看法/过滤方式」（如 全部/未读/已读）。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Breadcrumb <span class="en">面包屑导航</span></h3></div>
+          <p class="def">展示你在层级结构里的位置，方便跳回上级。</p>
+          <div class="stage">
+            <div class="crumb">
+              <a href="#tabs">工作台</a><span>›</span>
+              <a href="#tabs">项目文件</a><span>›</span>
+              <span class="cur">设计稿.fig</span>
+            </div>
+          </div>
+          <div class="rule"><b>名字由来：</b>童话故事里 Hansel 撒面包屑记路回家，所以叫 Breadcrumb。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selection & Inputs -->
+    <section id="inputs">
+      <h2 class="sec-title">3. 开关、复选、单选、输入控件</h2>
+      <p class="sec-desc">这一组的核心区别在「<b>立即生效还是提交后生效</b>」以及「<b>能选几个</b>」。</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Switch <span class="en">开关</span></h3></div>
+          <p class="def">拨动后<b>立即生效</b>，代表某个功能的开/关（像墙上的电灯开关）。</p>
+          <div class="stage" style="gap:16px;">
+            <button class="switch on" id="sw-demo" aria-label="开关"></button>
+            <span id="sw-text" style="font-size:13.5px;">消息通知：已开启（立即生效）</span>
+          </div>
+          <div class="rule"><b>典型场景：</b>设置页里的「深色模式」「Wi-Fi」。不需要再点「保存」按钮。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Checkbox <span class="en">复选框</span></h3></div>
+          <p class="def">可以<b>多选</b>（0 个、1 个或多个），通常选中后要点「确定/提交」才生效。</p>
+          <div class="stage" style="justify-content:flex-start;gap:18px;">
+            <label class="opt"><input type="checkbox" checked> 设计</label>
+            <label class="opt"><input type="checkbox"> 前端</label>
+            <label class="opt"><input type="checkbox"> 产品</label>
+          </div>
+          <div class="rule"><b>Switch vs Checkbox：</b>开关是「立刻开关功能」；复选框是「勾选若干选项，之后一起提交」。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Radio <span class="en">单选框</span></h3></div>
+          <p class="def">一组里<b>只能选一个</b>，且通常必选其一（圆圈代表单选）。</p>
+          <div class="stage" style="justify-content:flex-start;gap:18px;">
+            <label class="opt"><input type="radio" name="r1" checked> 月付</label>
+            <label class="opt"><input type="radio" name="r1"> 年付</label>
+          </div>
+          <div class="rule"><b>名字由来：</b>老式收音机 Radio 的按键，按下一个，其他按键会弹起来，所以互斥。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Input / Select / Textarea <span class="en">输入家族</span></h3></div>
+          <p class="def">自由填字用输入框，固定选项里挑用下拉框（节省屏幕空间、防止填错）。</p>
+          <div class="stage" style="flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto;width:100%;">
+            <input class="input" placeholder="Input：自由输入，如搜索关键词">
+            <div style="display:flex;gap:8px;">
+              <select class="select" style="flex:1;">
+                <option>Select：请选择城市</option>
+                <option>北京</option>
+                <option>上海</option>
+              </select>
+            </div>
+          </div>
+          <div class="rule"><b>进阶名词：</b>能输入文字筛选的下拉框叫 <b>Combobox（组合框）</b>；省/市/区逐级展开的叫 <b>Cascader（级联选择器）</b>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Feedback -->
+    <section id="feedback">
+      <h2 class="sec-title">4. 反馈全家桶：Toast / Snackbar / Alert / Banner（重点！）</h2>
+      <p class="sec-desc">你那张截图就属于这一家族。判断它们是谁，看三点：<b>浮在屏幕上还是嵌在页面里？会不会自动消失？打不打断用户？</b></p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Toast <span class="en">轻提示 / 吐司</span></h3></div>
+          <p class="def">浮在页面角落或顶部，<b>几秒后自动消失</b>，不阻塞操作。你截图那个「无法保存截图」如果悬浮在窗口角落、会自动消失，就是 Toast（带操作按钮的富 Toast）。</p>
+          <div class="stage">
+            <button class="btn btn-primary" onclick="showToast('无法保存截图','没有写入「桌面」的权限（3.5秒后我会自动消失）', true)">弹一个「无法保存截图」Toast</button>
+            <button class="btn" onclick="showToast('保存成功 ✓','这是一条普通成功 Toast，会自动消失')">普通成功 Toast</button>
+          </div>
+          <div class="rule"><b>名字由来：</b>像烤面包机「叮」一下弹出来的吐司，冒出来一会儿又没了，所以叫 Toast。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Snackbar <span class="en">小吃条</span></h3></div>
+          <p class="def">Material Design 的叫法，通常出现在<b>底部居中</b>，特点是常带<b>一个轻量操作</b>（最经典是「撤销 Undo」）。</p>
+          <div class="stage">
+            <button class="btn btn-primary" onclick="showSnackbar('已删除 1 个文件')">删除文件（弹 Snackbar 给撤销机会）</button>
+          </div>
+          <div class="rule"><b>Toast vs Snackbar：</b>日常沟通里很多人混用；严格区分看「Snackbar 属于 Material 体系、强调底部单操作（如撤销）」，Toast 强调轻提示。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Alert / Banner <span class="en">内嵌告警 / 横幅</span></h3></div>
+          <p class="def">直接<b>嵌在页面文档流里</b>（会把下面的内容往下挤），<b>不会自动消失</b>，用户关掉或问题解决才消失。</p>
+          <div class="stage stage-col">
+            <div class="alert warn">
+              <span>⚠️</span>
+              <div><b>存储空间不足</b><br>剩余空间不足 1GB，请及时清理。</div>
+            </div>
+            <div class="alert info">
+              <span>ℹ️</span>
+              <div>新版本已发布，刷新页面即可体验最新功能。</div>
+            </div>
+          </div>
+          <div class="rule"><b>和 Toast 最关键的区别：</b>Alert 不会自己跑掉，它属于页面布局的一部分；适合需要用户持续留意的重要状态。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Badge 通知角标 <span class="en">vs Tag 标签</span></h3></div>
+          <p class="def">红点/数字角标提醒「有未读消息」，点掉就没了；标签说明「这条数据是什么分类」。</p>
+          <div class="stage" style="gap:24px;">
+            <div class="badge-dot">
+              <button class="btn btn-outline">消息</button>
+              <span class="badge-num">12</span>
+            </div>
+            <div class="badge-dot">
+              <button class="btn btn-outline">通知</button>
+              <span class="badge-reddot"></span>
+            </div>
+            <span class="tag">设计稿</span>
+            <span class="tag green">已通过</span>
+            <span class="tag gray">归档</span>
+          </div>
+          <div class="rule"><b>Badge（徽标/角标）</b> = 数量或未读提醒；<b>Tag（标签）</b> = 属性分类标记。注意：浏览器顶部那个叫标签页 Tab，和 Tag 完全是两回事！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Overlays -->
+    <section id="overlay">
+      <h2 class="sec-title">5. 弹窗、抽屉、气泡卡片、悬停提示</h2>
+      <p class="sec-desc">这一组都是「临时出现在别的内容上方」的东西，核心区别是：<b>是否锁死背景（模态 Modal 与否）？由点击还是悬停触发？</b></p>
+      <div class="vs-banner">
+        <b>Modal（模态）</b> = 背后盖一层半透明黑纱（Backdrop / Scrim），背景点不动，逼你先处理完弹窗。<br>
+        <b>Modeless（非模态）</b> = 不挡背景，你可以一边开着它一边继续操作后面的页面。
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Modal / Dialog <span class="en">模态对话框</span></h3></div>
+          <p class="def">居中弹出、带遮罩、必须做出选择或关闭才能继续。适合<b>不可逆确认</b>（确认删除？）或必须打断的流程。</p>
+          <div class="stage">
+            <button class="btn btn-primary" onclick="openModal()">打开 Modal（点我体验背景被锁死）</button>
+          </div>
+          <div class="rule"><b>UX 原则：</b>Modal 打断成本很高，能不用就不用；只有「不确认就可能出大事」或「必须立即输入」时才用。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Drawer <span class="en">抽屉</span></h3></div>
+          <p class="def">从屏幕边缘（常见右侧或左侧）滑出的一块面板，承载比弹窗更复杂的内容（如筛选条件、详情预览、表单）。</p>
+          <div class="stage">
+            <button class="btn btn-primary" onclick="openDrawer()">从右侧滑出抽屉</button>
+          </div>
+          <div class="rule"><b>Drawer vs Modal：</b>Drawer 空间更大、更有「展开细节」的感觉；Modal 更聚焦单一决策。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Tooltip <span class="en">文字提示（纯文字、悬停出现）</span></h3></div>
+          <p class="def">鼠标<b>悬停（hover）</b>时出现的一小条纯文本说明，<b>里面不能放按钮</b>（鼠标移过去就消失了，你也点不到）。</p>
+          <div class="stage">
+            <div class="tt-wrap">
+              <button class="btn btn-icon">?</button>
+              <span class="tt-box">我是 Tooltip：鼠标移开我就消失了</span>
+            </div>
+            <span style="font-size:12.5px;color:var(--muted);">← 把鼠标移到 ? 上停 1 秒</span>
+          </div>
+          <div class="rule"><b>典型场景：</b>解释一个陌生图标是什么意思，或显示被省略号截断的完整文件名。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Popover <span class="en">气泡卡片（富内容、点击触发）</span></h3></div>
+          <p class="def"><b>点击</b>触发，浮出一张小卡片，<b>里面可以放文字、链接、按钮、表单</b>，鼠标移进去不会消失。</p>
+          <div class="stage" style="justify-content:flex-end;padding-right:36px;">
+            <div style="position:relative;">
+              <button class="btn btn-outline" onclick="togglePopover(event)">点击打开 Popover</button>
+              <div class="popover" id="demo-popover">
+                <div style="font-weight:600;font-size:13px;margin-bottom:4px;">分享这个文件</div>
+                <p style="margin:0 0 10px;font-size:12.5px;color:var(--sub);">Popover 里可以放按钮、输入框等可交互内容。</p>
+                <button class="btn btn-primary btn-sm" onclick="togglePopover(event);showToast('链接已复制','这就是 Popover 里的按钮')">复制链接</button>
+              </div>
+            </div>
+          </div>
+          <div class="rule"><b>Tooltip vs Popover：</b>纯文字看一眼 → Tooltip（悬停）；要交互、点里面的按钮 → Popover（点击）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Display -->
+    <section id="display">
+      <h2 class="sec-title">6. Chip、分页、折叠面板、空状态</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Chip <span class="en">胶囊标签（可点/可删）</span></h3></div>
+          <p class="def">圆圆的胶囊形标签，代表一个可选中的筛选条件或已输入的关键词（点下面试试选中/移除）。</p>
+          <div class="stage" style="gap:8px;" id="chip-box">
+            <button class="chip selected" onclick="this.classList.toggle('selected')">✓ UI 设计</button>
+            <button class="chip" onclick="this.classList.toggle('selected')">前端</button>
+            <button class="chip" onclick="this.parentNode.removeChild(this)">可删除 ×</button>
+          </div>
+          <div class="rule"><b>Tag vs Chip：</b>Tag 偏静态「标注这是什么」；Chip 偏交互「筛选条件 / 输入token / 可移除」。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Pagination <span class="en">分页器</span></h3></div>
+          <p class="def">数据太多时分页展示。无限滚动（Infinite Scroll）则是滑到底部自动加载下一页。</p>
+          <div class="stage">
+            <div class="pager" id="pager">
+              <span data-p="prev">‹</span>
+              <span class="cur" data-p="1">1</span>
+              <span data-p="2">2</span>
+              <span data-p="3">3</span>
+              <span data-p="next">›</span>
+            </div>
+          </div>
+          <div class="rule"><b>选型：</b>表格、需要精确定位第几页 → Pagination；刷 Feed 信息流（如小红书、微博） → 无限滚动。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Accordion <span class="en">手风琴 / 折叠面板</span></h3></div>
+          <p class="def">把次要内容收起来，点击标题展开（像手风琴的风箱一拉一合）。</p>
+          <div class="stage">
+            <div class="acc">
+              <div class="acc-item open">
+                <button class="acc-head" onclick="this.parentNode.classList.toggle('open')">什么是手风琴面板？<span>⌄</span></button>
+                <div class="acc-body">点标题可以收起我。常用于 FAQ 常见问题、设置分组，节省首屏空间。</div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" onclick="this.parentNode.classList.toggle('open')">Collapse 和 Accordion 有区别吗？<span>⌄</span></button>
+                <div class="acc-body">日常基本通用；严格说 Accordion 强调一组互斥折叠（开一个关其他），Collapse 泛指单个折叠区。</div>
+              </div>
+            </div>
+          </div>
+          <div class="rule"><b>折叠面板里的箭头</b>叫 Chevron（人字形箭头 ˄ ˅）。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Empty State <span class="en">空状态</span></h3></div>
+          <p class="def">列表没数据、搜索没结果、新用户第一次进来时的界面状态。好的空状态会引导下一步，而不是一片空白。</p>
+          <div class="stage">
+            <div style="text-align:center;padding:6px 0;">
+              <div style="font-size:26px;line-height:1;">📭</div>
+              <div style="font-weight:600;font-size:13.5px;margin-top:6px;">还没有任何收藏</div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">把喜欢的内容加进来，方便随时查看</div>
+              <button class="btn btn-outline btn-sm">去发现</button>
+            </div>
+          </div>
+          <div class="rule"><b>UX 细节：</b>空状态、加载中、报错，这三种「非正常有数据状态」最容易被新手设计师漏画，合称<b>边界状态（Edge Cases）</b>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Loading -->
+    <section id="loading">
+      <h2 class="sec-title">7. 加载与进度反馈</h2>
+      <p class="sec-desc">让用户「等得明白」，不同等待时长和场景用不同组件。</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><h3>Spinner <span class="en">加载圈</span></h3></div>
+          <p class="def">不知道还要多久（不确定进度 Indeterminate）时用旋转圈。</p>
+          <div class="stage"><div class="spinner"></div><span style="font-size:13px;color:var(--sub);">加载中…</span></div>
+          <div class="rule">超过 2~3 秒的等待只转圈会让用户焦虑。</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Progress Bar <span class="en">进度条</span></h3></div>
+          <p class="def">知道大概完成了百分之多少（确定进度 Determinate）时用进度条，如上传、下载。</p>
+          <div class="stage"><div class="progress"><div></div></div><span style="font-size:12.5px;">64%</span></div>
+          <div class="rule">有明确百分比时，进度条远比转圈让人安心。</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Skeleton <span class="en">骨架屏</span></h3></div>
+          <p class="def">先用灰色轮廓摆出页面「即将长成的样子」，内容加载好后直接填进去，感知速度更快。</p>
+          <div class="stage"><div class="skel"><div style="width:45%;"></div><div></div><div style="width:80%;"></div></div></div>
+          <div class="rule">现在主流 App（微信读书、B站、YouTube）首屏加载都在用它。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Laws -->
+    <section id="laws">
+      <h2 class="sec-title">8. 背后的 UX 设计定律（理解「为什么这样设计」）</h2>
+      <p class="sec-desc">认识元素名字只是第一步，知道「为什么这么摆、为什么这么大」才是 UX 思维。</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>菲茨定律 <span class="en">Fitts's Law</span></h3>
+          <p class="def">目标越大、离鼠标/手指越近，就越容易点到。</p>
+          <div class="law-illus"><div class="law-bar" style="width:30px;height:20px;"></div><div class="law-bar" style="width:80px;height:52px;"></div></div>
+          <div class="rule"><b>应用：</b>手机 App 底部的主按钮做得又大又贴底（拇指热区）；危险按钮「删除」离「确认」远一点，防止误触。</div>
+        </div>
+        <div class="card">
+          <h3>希克定律 <span class="en">Hick's Law</span></h3>
+          <p class="def">选项越多、越复杂，人做决定花的时间就越长。</p>
+          <div class="law-illus"><div class="law-bar" style="width:14px;height:14px;"></div><div class="law-bar" style="width:14px;height:14px;"></div><div class="law-bar" style="width:14px;height:14px;"></div><div class="law-bar" style="width:14px;height:14px;"></div><div class="law-bar" style="width:14px;height:14px;"></div><div class="law-bar" style="width:14px;height:14px;"></div></div>
+          <div class="rule"><b>应用：</b>新手引导一页别塞 10 个功能；定价页别放 8 档套餐让人挑花眼。</div>
+        </div>
+        <div class="card">
+          <h3>雅各布定律 <span class="en">Jakob's Law</span></h3>
+          <p class="def">用户大部分时间都在用<b>别的网站/App</b>，所以他们希望你的产品跟别人长得差不多、用起来一样。</p>
+          <div class="law-illus"><div style="font-size:32px;">🧠</div><span style="font-size:22px;">→</span><span style="font-size:32px;">💡</span></div>
+          <div class="rule"><b>应用：</b>购物车图标别标新立异放左上角；搜索框就放在右上角或顶部中间，别为了创新而反直觉。</div>
+        </div>
+        <div class="card">
+          <h3>示能 & 意符 <span class="en">Affordance & Signifier</span></h3>
+          <p class="def">Affordance 是物体「能被怎么用」；Signifier 是「暗示你可以这样用」的信号（阴影、圆角、下划线）。</p>
+          <div class="stage" style="min-height:60px;margin-bottom:8px;"><span style="box-shadow:0 3px 0 #c7d2fe;background:var(--brand);color:#fff;padding:5px 14px;border-radius:8px;font-size:13px;">立体阴影暗示「可按」</span></div>
+          <div class="rule"><b>为什么扁平按钮要加底色/阴影：</b>因为要让用户一眼认出「这是能按下去的」，而不是一行装饰字。</div>
+        </div>
+        <div class="card">
+          <h3>识别优于回忆 <span class="en">Recognition over Recall</span></h3>
+          <p class="def">让人「看到就认得」比让人「凭空背出来」轻松得多。</p>
+          <div class="rule" style="margin-top:auto;"><b>应用：</b>下拉菜单给默认选项、历史搜索记录、表单自动填充，都是在减少用户的「回忆负担」。这也是<b>尼尔森十大可用性原则</b>之一。</div>
+        </div>
+        <div class="card">
+          <h3>防错优于纠错 <span class="en">Error Prevention</span></h3>
+          <p class="def">最高明的错误提示，是让用户根本没机会犯错。</p>
+          <div class="rule" style="margin-top:auto;"><b>结合你的截图：</b>如果 App 启动时就主动检查并请求「桌面」写入权限，就不会等截图失败了才弹「重新选择位置」。先预防，防不住再给恢复路径。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Cheatsheet -->
+    <section id="cheatsheet">
+      <h2 class="sec-title">9. 一句话速查总表</h2>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="ref">
+          <thead><tr><th style="width:190px;">名字</th><th style="width:230px;">一句话理解</th><th>最容易和谁混 & 怎么区分</th></tr></thead>
+          <tbody>
+            <tr><td><b>Button</b> 按钮</td><td>触发一个动作</td><td>vs <b>Link</b>：Button 做事，Link 跳转</td></tr>
+            <tr><td><b>Tab</b> 标签页</td><td>切换同级内容面板</td><td>vs <b>Segmented</b>：Tab 换内容板块，分段控件换筛选/视图模式</td></tr>
+            <tr><td><b>Tag</b> 标签</td><td>给内容贴分类标签</td><td>vs <b>Badge</b>：Tag 表分类，Badge 表未读数量/红点</td></tr>
+            <tr><td><b>Chip</b> 胶囊</td><td>可交互的筛选条件/关键词</td><td>vs <b>Tag</b>：Chip 通常能点选、能删除</td></tr>
+            <tr><td><b>Switch</b> 开关</td><td>立即生效的开/关</td><td>vs <b>Checkbox</b>：Switch 立即生效，Checkbox 通常配合提交按钮</td></tr>
+            <tr><td><b>Radio</b> 单选</td><td>多选一</td><td>vs <b>Checkbox</b>：Radio 只能选一个，Checkbox 能多选</td></tr>
+            <tr><td><b>Toast</b> 轻提示</td><td>浮在角落、自动消失的提示</td><td>vs <b>Alert</b>：Toast 自动消失浮在上方；Alert 嵌在页面里不自动消失</td></tr>
+            <tr><td><b>Snackbar</b></td><td>底部横条，常带「撤销」</td><td>Material 体系的概念，和 Toast 相近</td></tr>
+            <tr><td><b>Modal / Dialog</b></td><td>锁死背景的居中弹窗</td><td>vs <b>Drawer</b>：Modal 中间弹出要决策，Drawer 侧边滑出看详情/填表单</td></tr>
+            <tr><td><b>Tooltip</b></td><td>悬停出现的纯文字小提示</td><td>vs <b>Popover</b>：Tooltip 纯文字悬停触发；Popover 富内容点击触发</td></tr>
+            <tr><td><b>Skeleton</b> 骨架屏</td><td>内容加载前的灰色占位轮廓</td><td>vs <b>Spinner</b>：骨架屏有页面结构预期，Spinner 只是干转圈</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. Resources -->
+    <section id="resources">
+      <h2 class="sec-title">10. 权威学习网站推荐（带大量官方配图）</h2>
+      <p class="sec-desc">想继续看官方高清图解，推荐这几个网站（点击卡片在新标签页打开）：</p>
+      <div class="site-grid">
+        <a class="card site-card" href="https://ant.design/components/overview-cn" target="_blank" rel="noopener">
+          <h3>Ant Design 组件库 <span class="en">中文友好</span></h3>
+          <p class="def">国内最主流的设计体系，把组件分得极细，每个组件都有<b>中文定义、什么时候用/什么时候不用、交互演示</b>。</p>
+          <span class="go">打开 ant.design →</span>
+        </a>
+        <a class="card site-card" href="https://m3.material.io/components" target="_blank" rel="noopener">
+          <h3>Material Design 3 <span class="en">Google 官方</span></h3>
+          <p class="def">Android / Google 系设计规范，配图精美，非常适合理解组件的分类逻辑（Actions、Selection、Containment…）。</p>
+          <span class="go">打开 m3.material.io →</span>
+        </a>
+        <a class="card site-card" href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener">
+          <h3>Apple 人机界面指南 <span class="en">Apple HIG</span></h3>
+          <p class="def">苹果官方设计规范，想看 iOS / macOS 上原生控件（如刚才的 Segmented Control）最权威的叫法和用法就看它。</p>
+          <span class="go">打开 developer.apple.com →</span>
+        </a>
+        <a class="card site-card" href="https://lawsofux.com/" target="_blank" rel="noopener">
+          <h3>Laws of UX <span class="en">UX 定律图鉴</span></h3>
+          <p class="def">把菲茨定律、希克定律等 UX 心理学定律画成了非常直观的插画，一目了然。</p>
+          <span class="go">打开 lawsofux.com →</span>
+        </a>
+        <a class="card site-card" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">
+          <h3>尼尔森十大可用性原则 <span class="en">NN/g</span></h3>
+          <p class="def">UX 领域祖师爷 Nielsen Norman Group 的经典原则（系统状态可见性、防错、一致性与标准等），每条都配实例图。</p>
+          <span class="go">打开 nngroup.com →</span>
+        </a>
+        <a class="card site-card" href="https://www.refactoringui.com/" target="_blank" rel="noopener">
+          <h3>Refactoring UI <span class="en">视觉排版进阶</span></h3>
+          <p class="def">如果你之后想进阶「为什么这个界面看起来就是比那个舒服」——间距、层级、阴影、字重的视觉技巧，看它就对了。</p>
+          <span class="go">打开 refactoringui.com →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Floating layers -->
+<div id="toast-root"></div>
+<div id="snackbar-root"></div>
+
+<div class="overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <span style="color:var(--red);font-size:20px;">⚠️</span>
+      <h3 style="margin:0;font-size:17px;">确认删除这个项目？</h3>
+    </div>
+    <p style="color:var(--sub);font-size:13.5px;margin:0 0 22px;">这就是一个 <b>Modal Dialog</b>。注意看：背景被灰色半透明遮罩（Backdrop）盖住了，你现在点不到后面的任何按钮。按键盘 Esc 也可以关闭我。</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn btn-danger-solid" onclick="closeModal();showToast('已删除','（演示）这是一个 Danger 主按钮')">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer-box" id="drawer-box" role="dialog">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <h3 style="margin:0;font-size:17px;">筛选条件（Drawer）</h3>
+    <button class="btn btn-icon" onclick="closeDrawer()">✕</button>
+  </div>
+  <p style="font-size:13.5px;color:var(--sub);">抽屉（Drawer）从屏幕右侧滑出，内部可以放很多内容：</p>
+  <div style="margin:14px 0;">
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px;">文件类型</div>
+    <label class="opt" style="display:flex;margin-bottom:8px;"><input type="checkbox" checked> 文档 (.md / .pdf)</label>
+    <label class="opt" style="display:flex;margin-bottom:8px;"><input type="checkbox"> 图片 (.png / .fig)</label>
+    <label class="opt" style="display:flex;margin-bottom:8px;"><input type="checkbox"> 代码 (.ts / .js)</label>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:10px;">
+    <button class="btn btn-primary" onclick="closeDrawer();showToast('筛选已应用')">应用筛选</button>
+    <button class="btn" onclick="closeDrawer()">取消</button>
+  </div>
+</div>
+
+<script>
+  // Tabs demo
+  const tabTexts = [
+    '这里是「详情」面板的内容。',
+    '这里是「评论」面板：共 42 条评论…',
+    '这里是「设置」面板：通知开关、权限配置…'
+  ];
+  document.querySelectorAll('#demo-tabs .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#demo-tabs .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('demo-tab-panel').textContent = tabTexts[Number(btn.dataset.tab)];
+    });
+  });
+
+  // Segmented demo
+  document.querySelectorAll('#demo-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#demo-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('seg-label').textContent = `当前以「${btn.dataset.mode}」模式查看同一批文件`;
+    });
+  });
+
+  // Switch demo
+  const sw = document.getElementById('sw-demo');
+  sw.addEventListener('click', () => {
+    sw.classList.toggle('on');
+    document.getElementById('sw-text').textContent = sw.classList.contains('on')
+      ? '消息通知：已开启（立即生效）'
+      : '消息通知：已关闭（立即生效）';
+  });
+
+  // Pagination demo
+  let curPage = 1;
+  document.querySelectorAll('#pager span').forEach(el => {
+    el.addEventListener('click', () => {
+      const p = el.dataset.p;
+      if (p === 'prev') curPage = Math.max(1, curPage - 1);
+      else if (p === 'next') curPage = Math.min(3, curPage + 1);
+      else curPage = Number(p);
+      document.querySelectorAll('#pager span').forEach(s => {
+        if (['1','2','3'].includes(s.dataset.p)) s.classList.toggle('cur', Number(s.dataset.p) === curPage);
+      });
+    });
+  });
+
+  // Toast
+  function showToast(title, desc = '', withBtn = false) {
+    const root = document.getElementById('toast-root');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    const isWarn = title.includes('无法');
+    el.innerHTML = `
+      <div class="warn-circle" style="width:22px;height:22px;font-size:14px;${isWarn ? '' : 'background:#22c55e;'}">${isWarn ? '!' : '✓'}</div>
+      <div style="flex:1;">
+        <div class="t-title">${title}</div>
+        <div class="t-desc">${desc}</div>
+        ${withBtn ? '<button class="btn btn-sm" style="margin-top:9px;" onclick="showSnackbar(\'已打开文件夹选择器（演示）\');this.closest(\'.toast\').remove();">重新选择位置</button>' : ''}
+      </div>`;
+    root.appendChild(el);
+    const timer = setTimeout(() => dismiss(el), 4200);
+    el.addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') { clearTimeout(timer); dismiss(el); } });
+  }
+  function dismiss(el) {
+    if (!el.parentNode) return;
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 220);
+  }
+
+  // Snackbar
+  let snackTimer;
+  function showSnackbar(msg) {
+    const root = document.getElementById('snackbar-root');
+    root.innerHTML = '';
+    clearTimeout(snackTimer);
+    const bar = document.createElement('div');
+    bar.className = 'snackbar';
+    bar.innerHTML = `<span>${msg}</span><button id="undo-btn">撤销</button>`;
+    root.appendChild(bar);
+    bar.querySelector('#undo-btn').onclick = () => {
+      root.innerHTML = '';
+      showToast('已撤销', 'Snackbar 的典型用途：给用户一次反悔的机会');
+    };
+    snackTimer = setTimeout(() => bar.remove(), 5000);
+  }
+
+  // Modal
+  function openModal() { document.getElementById('modal-overlay').classList.add('open'); }
+  function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
+
+  // Drawer
+  function openDrawer() {
+    document.getElementById('drawer-overlay').classList.add('open');
+    requestAnimationFrame(() => document.getElementById('drawer-box').classList.add('open'));
+  }
+  function closeDrawer() {
+    document.getElementById('drawer-overlay').classList.remove('open');
+    document.getElementById('drawer-box').classList.remove('open');
+  }
+
+  // Popover
+  function togglePopover(e) {
+    e.stopPropagation();
+    document.getElementById('demo-popover').classList.toggle('open');
+  }
+  document.addEventListener('click', e => {
+    const pop = document.getElementById('demo-popover');
+    if (pop && !pop.contains(e.target)) pop.classList.remove('open');
+  });
+</script>
+</body>
+</html>
